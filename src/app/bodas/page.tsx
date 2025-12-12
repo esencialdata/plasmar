@@ -15,29 +15,29 @@ import { FloatingCameraButton } from "@/components/ui/floating-camera-button";
 import { AnimatePresence } from "framer-motion";
 
 export default function Home() {
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
+    const [isDemoOpen, setIsDemoOpen] = useState(false);
 
-  return (
-    <main className="min-h-screen bg-white">
-      <Header />
-      <Hero onOpenDemo={() => setIsDemoOpen(true)} />
-      <Hook />
-      <LiveCam />
-      <Ecosystem />
-      <HowItWorks />
-      <Pricing />
-      <B2B />
-      <Footer />
+    return (
+        <main className="min-h-screen bg-white">
+            <Header />
+            <Hero onOpenDemo={() => setIsDemoOpen(true)} />
+            <Hook />
+            <LiveCam />
+            <Ecosystem />
+            <HowItWorks />
+            <Pricing />
+            <B2B />
+            <Footer />
 
-      {/* Floating Action Button */}
-      <AnimatePresence>
-        {!isDemoOpen && (
-          <FloatingCameraButton onClick={() => setIsDemoOpen(true)} />
-        )}
-      </AnimatePresence>
+            {/* Floating Action Button */}
+            <AnimatePresence>
+                {!isDemoOpen && (
+                    <FloatingCameraButton onClick={() => setIsDemoOpen(true)} />
+                )}
+            </AnimatePresence>
 
-      {/* Demo Modal */}
-      <DemoModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
-    </main>
-  );
+            {/* Demo Modal */}
+            <DemoModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
+        </main>
+    );
 }
